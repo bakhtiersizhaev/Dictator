@@ -1,0 +1,542 @@
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --surface-hover: #252525;
+  --text: #ffffff;
+  --text-muted: #888888;
+  --error: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --recording: #ef4444;
+  --log-bg: #111;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow: hidden;
+  /* Prevent body scroll */
+}
+
+/* Hide scrollbars everywhere but keep scroll functionality */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  /* Enable internal scroll */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Setup Section */
+.setup-section {
+  width: 100%;
+  text-align: center;
+}
+
+.setup-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.api-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.api-input:focus {
+  border-color: var(--primary);
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.hint a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.hint a:hover {
+  text-decoration: underline;
+}
+
+/* Main Section */
+.main-section {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Settings Row */
+.settings-row {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.setting-item label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.setting-item select {
+  padding: 0.4rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.setting-item select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.settings-btn {
+  background: var(--surface);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 1px solid #333;
+}
+
+.settings-btn:hover {
+  background: var(--surface-hover);
+}
+
+.settings-btn.active {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Prompt Settings */
+.prompt-settings {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid #333;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.prompt-settings label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.prompt-settings textarea {
+  width: 100%;
+  background: #111;
+  border: 1px solid #333;
+  color: var(--text);
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  resize: vertical;
+  min-height: 150px;
+}
+
+.prompt-settings textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.prompt-actions button.secondary {
+  background: transparent;
+  border: 1px solid #333;
+}
+
+.prompt-actions button.secondary:hover {
+  border-color: var(--text-muted);
+}
+
+/* API Keys List */
+.keys-list {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 0.5rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.key-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.5rem;
+  margin-bottom: 0.3rem;
+  background: var(--surface);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.key-item:last-child {
+  margin-bottom: 0;
+}
+
+.key-item:hover {
+  background: var(--surface-hover);
+}
+
+.key-preview {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex: 1;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.key-preview:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.key-preview.active {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.key-remove {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.key-remove:hover {
+  color: var(--error);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.recording-indicator {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mic-icon {
+  font-size: 2.5rem;
+  z-index: 1;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: all 0.3s;
+}
+
+.recording-indicator.active .pulse-ring {
+  animation: pulse 1.5s ease-in-out infinite;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+}
+
+.status {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.controls {
+  width: 100%;
+}
+
+.record-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  background: var(--surface);
+  border: 2px solid #333;
+  transition: all 0.2s;
+}
+
+.record-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
+
+.record-btn.recording {
+  background: var(--recording);
+  border-color: var(--recording);
+  animation: glow 1s ease-in-out infinite;
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+  }
+}
+
+/* Transcript */
+.transcript {
+  width: 100%;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: left;
+}
+
+.transcript h3 {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.transcript p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Error */
+.error {
+  color: var(--error);
+  font-size: 0.85rem;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Log Panel */
+.log-panel {
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid #333;
+  padding-top: 0.75rem;
+}
+
+.log-header {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.log-header button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  background: var(--surface);
+  border: 1px solid #333;
+}
+
+.log-header button:hover {
+  background: var(--surface-hover);
+}
+
+.log-content {
+  background: var(--log-bg);
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.7rem;
+}
+
+.log-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.log-entry {
+  display: flex;
+  gap: 0.5rem;
+  padding: 2px 0;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.log-time {
+  color: #666;
+  flex-shrink: 0;
+}
+
+.log-level {
+  flex-shrink: 0;
+  font-weight: bold;
+  width: 50px;
+}
+
+.log-message {
+  word-break: break-word;
+}
+
+.log-info .log-level {
+  color: #3b82f6;
+}
+
+.log-warn .log-level {
+  color: var(--warning);
+}
+
+.log-error .log-level {
+  color: var(--error);
+}
+
+.log-debug .log-level {
+  color: #666;
+}
+
+.log-debug {
+  opacity: 0.7;
+}
